@@ -1,0 +1,198 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MOSAÏK — Le style n’a pas de règles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fbfaf6;--ink:#111;--r:#ff3d2e;--b:#2f5bff;--y:#ffd400;--g:#00c27a;--p:#ff5fb7;--v:#7a3cff;--d:'Unbounded','Arial Black',sans-serif;--s:'DM Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--w);color:var(--ink);font:400 1rem/1.55 var(--s);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:.95;text-transform:uppercase;font-weight:900}
+section{position:relative;padding:14vh 5vw;background:var(--c,var(--w))}
+.bgl{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bgl i{position:absolute;inset:-25%;background:radial-gradient(circle at 20% 30%,var(--c2) 0,transparent 38%),radial-gradient(circle at 80% 75%,var(--c3) 0,transparent 36%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-5%) rotate(8deg) scale(1.15)}}
+.tear{position:absolute;left:0;right:0;top:-59px;height:60px;background:var(--c);z-index:2;pointer-events:none}
+section>*:not(.bgl):not(.tear){position:relative;z-index:1}
+.sm{font:500 .72rem/1 var(--d);letter-spacing:.12em;text-transform:uppercase}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;z-index:50;mix-blend-mode:difference;color:#fff}
+nav a,nav button{font:500 .7rem var(--d);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;background:none;border:0;cursor:pointer;padding:6px}
+nav div{display:flex;gap:1.2rem}
+a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.btn{display:inline-block;font:600 .8rem var(--d);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;background:var(--ink);color:#fff;padding:1.1rem 1.8rem;border-radius:99px;border:0;cursor:pointer}
+.ch{display:inline-block}.w{display:inline-block;white-space:nowrap}
+.rv{overflow:hidden;position:relative}.rv img{transform-origin:50% 60%}
+[data-open]{cursor:zoom-in}
+#pre{position:fixed;inset:0;background:var(--ink);z-index:100;display:grid;place-items:center}
+#pre b{display:inline-grid;place-items:center;width:clamp(44px,11vw,120px);aspect-ratio:1;font:900 clamp(1.4rem,5vw,3.6rem) var(--d);color:#fff;margin:2px}
+#hero{--c:var(--w);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-top:12vh}
+#hero h1{font-size:clamp(3.6rem,17vw,16rem);letter-spacing:-.05em;position:relative;z-index:3;grid-column:1/3;grid-row:1;align-self:center;mix-blend-mode:multiply;margin-left:-1vw}
+#hero .ph{grid-column:2;grid-row:1;height:86vh;justify-self:end;width:min(46vw,520px);border-radius:300px 300px 0 0}
+#hero .tx{grid-column:1;grid-row:1;align-self:end;max-width:26ch;z-index:3}
+#hero{overflow:hidden}
+#hero .hv{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#hero .sh{position:absolute;display:block}
+.s1{width:30vw;aspect-ratio:1;border-radius:50%;background:var(--y);left:-8vw;top:-6vw}
+.s2{width:24vw;aspect-ratio:1;border-radius:100% 0 0 0;background:var(--p);right:30vw;bottom:-4vw}
+.s3{width:20vw;aspect-ratio:1;border-radius:50%;border:3.2vw solid var(--b);left:40vw;top:6vh}
+.s4{width:18vw;height:26vw;background:repeating-linear-gradient(135deg,var(--g) 0 16px,transparent 16px 32px);left:6vw;bottom:14vh}
+.s5{width:14vw;aspect-ratio:1;background:var(--r);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);right:2vw;top:30vh}
+.s6{width:26vw;height:7vw;border-radius:99px;background:var(--v);right:20vw;top:12vh}
+#hero .ringw{position:absolute;right:-6vw;top:2vh;width:min(72vh,90vw);z-index:0;pointer-events:none}
+.ringw svg{animation:spin 26s linear infinite;overflow:visible}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hero .wd{position:absolute;left:5vw;top:14vh;height:1.1em;overflow:hidden;font:900 clamp(1.6rem,5vw,4.4rem)/1.1 var(--d);text-transform:uppercase;z-index:4;pointer-events:none}
+.wd span{display:block;height:1.1em;color:transparent;-webkit-text-stroke:2px var(--ink)}
+#hero .fs{position:absolute;z-index:4;pointer-events:none;height:auto;object-fit:contain;filter:drop-shadow(0 24px 20px rgba(0,0,0,.3))}
+.f1{left:2vw;bottom:5vh;width:clamp(140px,26vw,360px);rotate:-14deg}.f2{right:3vw;bottom:3vh;width:clamp(120px,22vw,320px);rotate:10deg}.f3{left:40vw;top:9vh;width:clamp(90px,14vw,200px);rotate:18deg}
+#hero .bd{position:absolute;right:7vw;top:19vh;z-index:4;width:clamp(90px,10vw,140px);aspect-ratio:1;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;text-align:center;font:900 clamp(.7rem,1.2vw,1rem)/1.1 var(--d);animation:spin 9s linear infinite;pointer-events:none}
+#hero .ph img{position:absolute;inset:0}#hero .ph img:not(:first-child){clip-path:circle(0% at 50% 85%)}
+[data-px]{scale:1.18}
+.mq.r{background:var(--b);transform:rotate(1.5deg)}
+h2{transform:skewY(calc(var(--v,0)*.4deg))}
+#pg{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--r),var(--y),var(--g),var(--b),var(--v),var(--p));transform-origin:0 50%;transform:scaleX(0)}
+.hl span{opacity:.18}.st{font:900 clamp(1.1rem,3vw,2rem) var(--d);margin-top:2rem}
+#new{--c:var(--y);--c2:#fff;--c3:var(--p);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+#new h2{font-size:clamp(2.6rem,8vw,7rem)}#new .ph{aspect-ratio:3/4;border-radius:50% 50% 0 0}
+.mq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:1.4rem 0;transform:rotate(-2deg);margin:-3vh -3vw;position:relative;z-index:5}
+.mq span{display:inline-block;font:900 clamp(1.6rem,4vw,3rem) var(--d);text-transform:uppercase}
+
+#gal{--c:var(--p);--c2:var(--y);--c3:#fff;padding:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.hs-track{display:flex;gap:4vw;padding:0 8vw;align-items:center;width:max-content}
+.hs-track h2{font-size:clamp(2.4rem,7vw,6rem);width:36vw;flex:none}
+.hs-track figure{margin:0;flex:none;width:26vw;aspect-ratio:3/4.3;border-radius:6px}
+.hs-track figure:nth-child(even){transform:translateY(8vh) rotate(3deg)}.hs-track figure:nth-child(odd){transform:translateY(-6vh) rotate(-2deg)}
+#sh{--c:var(--b);--c2:var(--v);--c3:#6fe3ff;color:#fff}
+#sh h2{font-size:clamp(2.6rem,9vw,8rem);margin-bottom:6vh}
+.fl{display:flex;flex-wrap:wrap;gap:1vw 3vw;justify-content:center;align-items:center}
+.fl figure{margin:0;width:clamp(150px,25vw,360px);cursor:zoom-in;filter:drop-shadow(0 28px 22px rgba(0,0,0,.35));animation:flt 5s ease-in-out infinite alternate;rotate:var(--r,-6deg);transition:rotate .5s,scale .5s}
+.fl figure img{height:auto;object-fit:contain}
+.fl figure:nth-child(3n){width:clamp(190px,33vw,470px);--r:5deg}.fl figure:nth-child(3n+1){--r:-9deg;margin-top:6vh}.fl figure:nth-child(2n){animation-delay:-2.2s}
+.fl figure:hover{rotate:0deg;scale:1.12;z-index:3}
+.fl .ph2{width:clamp(150px,19vw,270px);aspect-ratio:1;border-radius:50%;overflow:hidden;filter:none;background:#fff}.fl .ph2 img{height:100%;object-fit:cover}.fl .arch{border-radius:999px 999px 10px 10px;aspect-ratio:3/4}
+@keyframes flt{to{translate:0 -16px}}
+#ex{--c:var(--w);--c2:var(--g);--c3:var(--p)}
+#ex h2{font-size:clamp(2.4rem,7vw,6rem);margin-bottom:6vh}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;perspective:900px}
+.card{aspect-ratio:3/4.4;border-radius:18px;overflow:hidden;position:relative;background:#000;transition:transform .2s;cursor:pointer;border:0;padding:0;color:#fff;text-align:left}
+.card img{opacity:.85;transition:transform .8s}.card:hover img{transform:scale(1.08)}
+.card span{position:absolute;left:1rem;bottom:1rem;font:900 1.3rem var(--d);text-transform:uppercase}
+.card:nth-child(odd){margin-top:6vh}
+#ed{--c:var(--g);--c2:var(--y);--c3:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:2vw}
+#ed h2{grid-column:1/-1;font-size:clamp(3rem,12vw,11rem);letter-spacing:-.04em}
+#ed figure{margin:0}#ed .a{grid-column:1/6}#ed .b{grid-column:6/10;margin-top:12vh}#ed .c{grid-column:10/13;margin-top:-6vh}
+#ed .d{grid-column:2/6}#ed .e{grid-column:7/12;margin-top:6vh}#ed p{grid-column:6/12;font:500 1.15rem/1.5 var(--s);max-width:42ch}
+#wall{--c:var(--w);--c2:var(--r);--c3:var(--b);padding-left:2vw;padding-right:2vw}
+#wall h2{font-size:clamp(2.4rem,7vw,6rem);margin:0 3vw 6vh}
+.wc{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;align-items:start}.wc>div{display:grid;gap:1.5vw}
+.wc figure{margin:0;filter:grayscale(1);transition:filter .5s,transform .5s}.wc figure:hover{filter:none;transform:rotate(-2deg) scale(1.04);z-index:3}
+#feat{--c:var(--v);--c2:var(--r);--c3:var(--y);color:#fff}
+#feat h2{font-size:clamp(2.4rem,7vw,6rem);margin-bottom:5vh}
+.fp{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}.fp figure{margin:0}.fp .rv{aspect-ratio:4/5;border-radius:10px;margin-bottom:.8rem}
+#bs{--c:var(--r);--c2:var(--y);--c3:var(--p);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+#bs h2{font-size:clamp(2.4rem,7vw,6rem);margin-bottom:2rem}#bs .ph{aspect-ratio:4/5}
+#tm{--c:var(--w);--c2:var(--y);--c3:var(--g)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:5vh}
+.tg blockquote{margin:0;padding:2rem;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);font-size:1.05rem}
+.tg blockquote:nth-child(2){transform:translateY(5vh)}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw;margin-top:12vh}.ig div{aspect-ratio:1;border-radius:50%;overflow:hidden}.ig div:nth-child(even){border-radius:12px}
+#ct{--c:var(--y);--c2:var(--p);--c3:#fff;text-align:center}
+#ct h2{font-size:clamp(3rem,13vw,12rem);margin-bottom:3rem}
+footer{background:var(--ink);color:#fff;padding:3rem 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}
+#lb{position:fixed;inset:0;z-index:90;background:var(--w);display:none;overflow:auto;padding:10vh 4vw 4vh}
+#lb .big{max-width:min(70vh,92vw);aspect-ratio:3/4;margin:0 auto 3vh}#lb .big img{object-fit:contain}
+#lb .th{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}#lb .th img{aspect-ratio:3/4;cursor:pointer;border-radius:6px}
+#lb .x{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:5vw;z-index:2}
+#wipe{position:fixed;inset:0;z-index:95;background:var(--r);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+@media(max-width:800px){section{padding:11vh 5vw}#hero{grid-template-columns:1fr}#hero .ph{grid-column:1;width:78vw;height:68vh}#hero .tx{display:none}#hero .f3{display:none}#hero .ringw{width:120vw;right:-35vw}#hero .wd{top:11vh}#new,#bs{grid-template-columns:1fr}
+#gal{height:auto;display:block;padding:10vh 0}.hs-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:4vh}.hs-track h2{width:70vw}.hs-track figure{width:62vw;scroll-snap-align:center}
+.fl figure{width:42vw}.fl figure:nth-child(3n){width:70vw}.fl .ph2{width:38vw}.cards{grid-template-columns:1fr 1fr}.wc{grid-template-columns:1fr 1fr}.wc>div:nth-child(n+3){display:none}.fp,.tg{grid-template-columns:1fr}.tg blockquote:nth-child(2){transform:none}
+#ed .a,#ed .b,#ed .c,#ed .d,#ed .e,#ed p{grid-column:1/-1;margin-top:0}.ig{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.bgl i,.fl figure,.ringw svg,#hero .bd{animation:none}.hl span{opacity:1}h2{transform:none}}
+</style></head><body>
+<div id="pre" aria-hidden="true"></div><div id="wipe"></div>
+<div id="pg"></div>
+<nav><a href="#top" class="sm">MOSAÏK</a><div><a href="#sh">Chaussures</a><a href="#ed">Lookbook</a><a href="#ct">Contact</a><button id="snd" aria-pressed="false">Son : off</button></div></nav>
+<main id="top">
+<section id="hero"><div class="hv" aria-hidden="true"><i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i><i class="sh s6"></i><div class="ringw"><svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text font-size="11.5" font-weight="900" font-family="Unbounded,Arial Black,sans-serif" letter-spacing="2"><textPath href="#cp">STREET ✦ TAILORING ✦ SNEAKERS ✦ COULEURS ✦ STREET ✦ TAILORING ✦</textPath></text></svg></div></div>
+<div class="wd" aria-hidden="true"><div><span>Street</span><span>Tailoring</span><span>Sneakers</span><span>Couleurs</span><span>Street</span></div></div>
+<h1 data-split>MOSAÏK</h1><div class="tx"><p class="sm">Streetwear · Tailoring · Sneakers</p><p>Une collection qui mélange les genres, les couleurs et les coupes. Tout se regarde, tout se compose.</p><a class="btn mag" href="#new">Entrer dans la collection</a></div>
+<div class="ph rv"><img src="img/look01.jpg" alt="Mannequin en sweat noir et pantalon blanc ample" data-px="1"><img src="img/look03.jpg" alt="Mannequin en sweat gris graphique et pantalon noir" data-px="1"><img src="img/look06.jpg" alt="Mannequin en veste noire, cravate et pantalon blanc" data-px="1"></div>
+<img class="fs f1" src="img/cut02.webp" alt=""><img class="fs f2" src="img/cut06.webp" alt=""><img class="fs f3" src="img/cut01.webp" alt="">
+<div class="bd" aria-hidden="true"><span>NEW<br>2026</span></div></section>
+<section id="new"><div><p class="sm">01 — New Arrival</p><h2 data-split>Nouvelle arrivée</h2><p style="max-width:40ch;margin:1.5rem 0 2rem">Veste en cuir rouge, jean bleu délavé, mocassins : une silhouette pensée pièce par pièce, détails et accessoires à l’appui. (Texte provisoire.)</p><a class="btn mag" href="#gal">Voir les tenues</a></div><div class="ph rv" data-g="looks" data-open><img src="img/look04.jpg" alt="Planche d’une tenue avec veste en cuir rouge et jean" data-spin></div></section>
+<div class="mq" aria-hidden="true"><span>Street ✦ Tailoring ✦ Sneakers ✦ Couleurs ✦ Street ✦ Tailoring ✦ Sneakers ✦ Couleurs ✦ </span></div>
+<section id="gal"><div class="hs-track"><h2 data-split>Fashion Gallery</h2>
+<figure class="rv" data-g="looks" data-open><img src="img/look03.jpg" alt="Sweat gris graphique et pantalon noir"></figure><figure class="rv" data-g="looks" data-open><img src="img/look05.jpg" alt="Costume gris et cravate marron"></figure><figure class="rv" data-g="looks" data-open><img src="img/look06.jpg" alt="Veste noire, cravate et pantalon blanc"></figure><figure class="rv" data-g="looks" data-open><img src="img/look09.jpg" alt="Polo marron, pantalon bleu et casquette"></figure><figure class="rv" data-g="looks" data-open><img src="img/look10.jpg" alt="Polo bleu ciel et short beige"></figure><figure class="rv" data-g="looks" data-open><img src="img/look14.jpg" alt="Costume croisé noir"></figure><figure class="rv" data-g="looks" data-open><img src="img/look15.jpg" alt="Costume crème croisé"></figure><figure class="rv" data-g="looks" data-open><img src="img/look17.jpg" alt="Veste en cuir noir et jean large"></figure></div></section>
+<section id="sh"><p class="sm">02 — Shoes &amp; Sneakers</p><h2 data-split>Sous les projecteurs</h2><div class="fl"><figure data-g="shoes" data-open><img src="img/cut01.webp" alt="Sneakers blanches sculptées" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut02.webp" alt="Sneakers noires à semelle violette" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut03.webp" alt="Baskets noires aux gros lacets blancs" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut04.webp" alt="Sneakers noires et blanches" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut06.webp" alt="Sneakers marron et vertes" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut07.webp" alt="Rangée de sneakers colorées" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut09.webp" alt="Sneakers noires aux lacets XXL" loading="lazy"></figure><figure data-g="shoes" data-open><img src="img/cut10.webp" alt="Sneakers à motif" loading="lazy"></figure><figure class="ph2" data-g="shoes" data-open><img src="img/shoe05.jpg" alt="Sneakers grises à gros logo N" loading="lazy"></figure><figure class="ph2 arch" data-g="shoes" data-open><img src="img/shoe08.jpg" alt="Claquettes bleues texturées" loading="lazy"></figure></div></section>
+<section id="ex"><p class="sm">03 — Explore the Style</p><h2 data-split>Choisis ta carte</h2><div class="cards">
+<button class="card tilt" data-g="looks"><img src="img/look06.jpg" alt=""><span>Street</span></button><button class="card tilt" data-g="looks"><img src="img/look14.jpg" alt=""><span>Tailoring</span></button><button class="card tilt" data-g="shoes"><img src="img/shoe09.jpg" alt=""><span>Sneakers</span></button><button class="card tilt" data-g="looks"><img src="img/look07.jpg" alt=""><span>Accessoires</span></button></div></section>
+<section id="ed"><h2 data-split>Lookbook Nº1</h2><figure class="a rv" data-g="looks" data-open><img src="img/look02.jpg" alt="Planche tenue avec chemise noire et jean" data-px="1.1"></figure><figure class="b rv" data-g="looks" data-open><img src="img/look07.jpg" alt="Planche tenue avec foulard et casquette" data-spin></figure><figure class="c rv" data-g="looks" data-open><img src="img/look08.jpg" alt="Chemise orange et pantalon bordeaux"></figure><p>Chaque page du magazine associe une silhouette à ses détails : une casquette, une montre, une matière. Les shootings se feuillettent comme un carnet de style. (Texte provisoire.)</p><figure class="d rv" data-g="looks" data-open><img src="img/look11.jpg" alt="Chemise bleue brodée et pantalon crème"></figure><figure class="e rv" data-g="looks" data-open><img src="img/look20.jpg" alt="Chemise blanche, jean clair et sac en cuir"></figure></section>
+<div class="mq r" aria-hidden="true"><span>Couleurs ✦ Coupes ✦ Matières ✦ Lacets XXL ✦ Couleurs ✦ Coupes ✦ Matières ✦ Lacets XXL ✦ </span></div>
+<section id="wall"><h2 data-split>Le mur</h2><div class="wc"><div data-speed="1"><figure class="rv" data-g="looks" data-open><img src="img/look12.jpg" alt="Salopette en jean" loading="lazy"></figure><figure class="rv" data-g="looks" data-open><img src="img/look16.jpg" alt="Polo vert et pantalon crème" loading="lazy"></figure></div><div data-speed="-1"><figure class="rv" data-g="looks" data-open><img src="img/look13.jpg" alt="Gilet marron et pantalon large" loading="lazy"></figure><figure class="rv" data-g="looks" data-open><img src="img/look19.jpg" alt="T-shirt rouge et jean brodé" loading="lazy"></figure></div><div data-speed="1.4"><figure class="rv" data-g="shoes" data-open><img src="img/shoe07.jpg" alt="Sneakers colorées alignées" loading="lazy"></figure><figure class="rv" data-g="shoes" data-open><img src="img/shoe03.jpg" alt="Baskets noires" loading="lazy"></figure></div><div data-speed="-1.4"><figure class="rv" data-g="shoes" data-open><img src="img/shoe06.jpg" alt="Sneakers marron" loading="lazy"></figure><figure class="rv" data-g="looks" data-open><img src="img/look01.jpg" alt="Sweat noir" loading="lazy"></figure></div></div></section>
+<section id="feat"><p class="sm">04 — Trending Now · Featured</p><h2 data-split>À la une</h2><div class="fp"><figure><div class="rv" data-g="shoes" data-open><img src="img/shoe02.jpg" alt="Sneakers noires" loading="lazy"></div><h3 style="font-size:1.1rem">Sneakers noires</h3><span>Prix à renseigner</span></figure><figure><div class="rv" data-g="looks" data-open><img src="img/look17.jpg" alt="Veste cuir et jean" loading="lazy"></div><h3 style="font-size:1.1rem">Look cuir &amp; denim</h3><span>Prix à renseigner</span></figure><figure><div class="rv" data-g="shoes" data-open><img src="img/shoe09.jpg" alt="Sneakers lacets XXL" loading="lazy"></div><h3 style="font-size:1.1rem">Lacets XXL</h3><span>Prix à renseigner</span></figure></div></section>
+<section id="bs"><div class="ph rv"><img src="img/look18.jpg" alt="Mannequin en noir et blanc, veste grise et jean noir" loading="lazy" data-px="1.1"></div><div><p class="sm">05 — Brand Story</p><h2 data-split>Un style, mille pièces</h2><p class="hl" style="max-width:44ch;font-size:1.1rem">MOSAÏK assemble des fragments : une coupe ample, un col de costume, une paire de lacets démesurés. À vous de composer. (Histoire de marque à remplacer par la vôtre.)</p><p class="st"><b data-n="20">20</b> looks · <b data-n="10">10</b> paires · <b>∞</b> combinaisons</p></div></section>
+<section id="tm"><p class="sm">06 — Testimonials · Social</p><h2 data-split style="font-size:clamp(2.4rem,7vw,6rem)">Ils portent</h2><div class="tg"><blockquote>[Témoignage client à venir]<br><b>— Nom, ville</b></blockquote><blockquote>[Témoignage client à venir]<br><b>— Nom, ville</b></blockquote><blockquote>[Témoignage client à venir]<br><b>— Nom, ville</b></blockquote></div>
+<p class="sm" style="margin-top:10vh">@votre.compte — flux Instagram à connecter</p><div class="ig"><div class="rv"><img src="img/shoe05.jpg" alt="" loading="lazy"></div><div class="rv"><img src="img/look10.jpg" alt="" loading="lazy"></div><div class="rv"><img src="img/shoe04.jpg" alt="" loading="lazy"></div><div class="rv"><img src="img/look09.jpg" alt="" loading="lazy"></div><div class="rv"><img src="img/shoe08.jpg" alt="" loading="lazy"></div><div class="rv"><img src="img/look15.jpg" alt="" loading="lazy"></div></div></section>
+<section id="ct"><p class="sm">07 — Contact</p><h2 data-split>Parlons style</h2><a class="btn mag" href="mailto:contact@exemple.com">Écrire à l’atelier</a></section></main>
+<footer><span>© 2026 MOSAÏK</span><span>Contact, réseaux et mentions légales à renseigner</span></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Galerie"><button class="btn x">Fermer ✕</button><div class="big"><img alt=""></div><div class="th"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+let lenis;if(!RM){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);lenis.on('scroll',e=>{const v=gsap.utils.clamp(-14,14,e.velocity||0);document.documentElement.style.setProperty('--v',v.toFixed(2));window.mqs&&window.mqs.forEach(t=>t.timeScale(1+Math.abs(v)*.35))});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+/* son (désactivé par défaut) */
+let ac,snd=false;$('#snd').onclick=e=>{snd=!snd;ac=ac||new (window.AudioContext||window.webkitAudioContext)();e.target.textContent='Son : '+(snd?'on':'off');e.target.setAttribute('aria-pressed',snd)};
+function rip(){if(!snd)return;const n=ac.sampleRate*.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)*(Math.random()>.6?1:.3);const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;const g=ac.createGain();g.gain.value=.22;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}
+/* fonds animés + papier déchiré */
+$$('section').forEach((s,i)=>{const b=document.createElement('div');b.className='bgl';b.innerHTML='<i></i>';s.prepend(b);
+ if(i){const t=document.createElement('div');t.className='tear';let p='0 100%';for(let x=0;x<=100;x+=3.4)p+=`,${x}% ${8+Math.random()*60}%`;t.style.clipPath=`polygon(${p},100% 100%)`;s.append(t);
+  gsap.fromTo(t,{y:24},{y:0,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'top 55%',scrub:true,onEnter:rip}})}
+ s.style.setProperty('--c',getComputedStyle(s).getPropertyValue('--c'))});
+/* texte lettre par lettre */
+$$('[data-split]').forEach(e=>{const t=e.textContent;e.setAttribute('aria-label',t);e.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+ if(e.closest('#hero'))return;if(RM)return;gsap.from($$('.ch',e),{yPercent:110,rotate:10,opacity:0,stagger:.035,duration:.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}})});
+/* révélations, rotations, parallaxe */
+if(!RM){$$('.rv').forEach(r=>{const im=$('img',r),sp=im.hasAttribute('data-spin');
+ gsap.fromTo(r,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'power4.out',scrollTrigger:{trigger:r,start:'top 88%'}});
+ gsap.from(im,{scale:1.5,rotate:sp?-140:-5,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 88%'}})});
+ $$('[data-px]').forEach(e=>gsap.fromTo(e,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:e.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+ $$('.wc>div').forEach(c=>{const k=+c.dataset.speed*(innerWidth<800?20:60);gsap.fromTo(c,{y:k},{y:-k,ease:'none',scrollTrigger:{trigger:'#wall',start:'top bottom',end:'bottom top',scrub:true}})});
+ gsap.from('#new .ph',{xPercent:25,scrollTrigger:{trigger:'#new',start:'top 80%',end:'center center',scrub:true}});
+ gsap.from('#ed .e',{xPercent:-20,scrollTrigger:{trigger:'#ed .e',start:'top bottom',end:'top 40%',scrub:true}});
+ gsap.from('#ed .c',{xPercent:30,scrollTrigger:{trigger:'#ed .c',start:'top bottom',end:'top 40%',scrub:true}});
+ gsap.from('.fl figure',{scale:.2,opacity:0,stagger:.12,duration:1.1,ease:'back.out(1.6)',scrollTrigger:{trigger:'.fl',start:'top 80%'}});
+ window.mqs=$$('.mq span').map((s,i)=>gsap.fromTo(s,{xPercent:i%2?-50:0},{xPercent:i%2?0:-50,duration:24,ease:'none',repeat:-1}));
+ gsap.to('#pg',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}}).to('#hero h1',{xPercent:-12,skewX:-10,ease:'none'},0).to('#hero .ringw',{rotate:220,ease:'none'},0).to('#hero .fs',{y:i=>-140-i*90,rotate:i=>i%2?35:-35,ease:'none'},0).to('#hero .sh',{y:i=>(i%2?-1:1)*160,ease:'none'},0).to('#hero .bd',{y:-220,ease:'none'},0);
+ $$('.hl').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');gsap.to($$('span',p),{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:p,start:'top 82%',end:'bottom 50%',scrub:true}})});
+ $$('.st b[data-n]').forEach(b=>{const n=+b.dataset.n,o={v:0};b.textContent=0;gsap.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v),scrollTrigger:{trigger:b,start:'top 92%'}})});
+ gsap.fromTo('#bs .ph',{rotate:-7},{rotate:0,ease:'none',scrollTrigger:{trigger:'#bs',start:'top bottom',end:'center center',scrub:true}});
+ gsap.fromTo('#ct h2',{scale:.55},{scale:1,ease:'none',scrollTrigger:{trigger:'#ct',start:'top bottom',end:'top 25%',scrub:true}});
+ gsap.fromTo('#ed h2',{xPercent:-14},{xPercent:6,ease:'none',scrollTrigger:{trigger:'#ed',start:'top bottom',end:'center top',scrub:true}});
+ gsap.fromTo('#sh h2',{xPercent:10},{xPercent:-8,ease:'none',scrollTrigger:{trigger:'#sh',start:'top bottom',end:'center top',scrub:true}});
+ gsap.matchMedia().add('(min-width:801px)',()=>{const tr=$('.hs-track');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#gal',pin:true,scrub:1,end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}})})}
+/* aimant + tilt 3D (souris uniquement) */
+if(fine&&!RM){$$('.mag').forEach(m=>{m.onmousemove=e=>{const r=m.getBoundingClientRect();gsap.to(m,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.3})};m.onmouseleave=()=>gsap.to(m,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'})});
+ $$('.tilt').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`};c.onmouseleave=()=>c.style.transform=''})}
+/* page galerie (expansion + transition) */
+const lb=$('#lb'),wipe=$('#wipe'),big=$('.big img',lb),th=$('.th',lb);let opener=null;
+function show(i,list){big.src=list[i].src;big.alt=list[i].alt}
+function openG(g,src,from){opener=from;const list=[],seen={};$$(`${g=='shoes'?'#sh ':''}[data-g=${g}] img`).forEach(i=>{if(!seen[i.src]){seen[i.src]=1;list.push(i)}});
+ const go=()=>{th.innerHTML='';list.forEach((im,i)=>{const t=document.createElement('img');t.src=im.src;t.alt=im.alt||'Voir';t.tabIndex=0;t.onclick=()=>show(i,list);t.onkeydown=e=>{if(e.key==='Enter')show(i,list)};th.append(t)});show(Math.max(0,list.findIndex(i=>i.src===src)),list);lb.style.display='block';lb.scrollTop=0;lenis&&lenis.stop();$('.x',lb).focus()};
+ RM?go():gsap.timeline().set(wipe,{transformOrigin:'bottom'}).to(wipe,{scaleY:1,duration:.55,ease:'power3.inOut'}).add(go).set(wipe,{transformOrigin:'top'}).to(wipe,{scaleY:0,duration:.55,ease:'power3.inOut'});rip()}
+function closeG(){const d=()=>{lb.style.display='none';lenis&&lenis.start();opener&&opener.focus&&opener.focus()};RM?d():gsap.timeline().set(wipe,{transformOrigin:'bottom'}).to(wipe,{scaleY:1,duration:.5,ease:'power3.inOut'}).add(d).set(wipe,{transformOrigin:'top'}).to(wipe,{scaleY:0,duration:.5,ease:'power3.inOut'})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],.card');if(t&&!lb.contains(t)){const im=$('img',t);openG(t.dataset.g,t.classList.contains('card')?'':im.src,t)}});
+$('.x',lb).onclick=closeG;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.style.display==='block')closeG()});
+function heroLoops(){
+ $$('#hero .sh').forEach((s,i)=>{gsap.to(s,{rotation:i%2?-360:360,duration:16+i*4,repeat:-1,ease:'none'});gsap.to(s,{scale:1.12+i*.03,duration:2.2+i*.5,yoyo:true,repeat:-1,ease:'sine.inOut'})});
+ $$('#hero .fs').forEach((s,i)=>gsap.to(s,{x:(i%2?-1:1)*26,duration:3+i,yoyo:true,repeat:-1,ease:'sine.inOut'}));
+ const ct=gsap.timeline({repeat:-1});['#ffe45c','#ffb3d9','#a8ffd8','#a9c4ff','#ffc58a','#fbfaf6'].forEach(c=>ct.to('#hero',{backgroundColor:c,duration:.9,ease:'power2.inOut'},'+=1.2'));
+ const wd=$('#hero .wd div'),wt=gsap.timeline({repeat:-1});for(let i=1;i<5;i++)wt.to(wd,{yPercent:-20*i,duration:.55,ease:'power4.inOut'},'+=1');wt.set(wd,{yPercent:0},'+=1');
+ const pi=$$('#hero .ph img');let k=0;function nx(){const a=pi[k],b=pi[(k+1)%pi.length];gsap.set(b,{zIndex:2,clipPath:'circle(0% at 50% 85%)'});gsap.to(b,{clipPath:'circle(150% at 50% 85%)',duration:1.1,ease:'power3.inOut',onComplete:()=>{a.style.zIndex=1;b.style.zIndex=1;k=(k+1)%pi.length;gsap.delayedCall(2.4,nx)}})}gsap.delayedCall(2.6,nx)}
+/* préloader : le logo se construit */
+const pre=$('#pre'),cols=['#ff3d2e','#2f5bff','#ffd400','#00c27a','#ff5fb7','#7a3cff'];pre.innerHTML='<div>'+[...'MOSAÏK'].map((c,i)=>`<b style="background:${cols[i]};${i==2?'color:#111':''}">${c}</b>`).join('')+'</div>';
+function intro(){const hc=$$('#hero .ch');if(RM){pre.remove();return}
+ gsap.timeline().from($$('b',pre),{y:60,rotate:-90,opacity:0,stagger:.12,duration:.7,ease:'back.out(2)'}).to(pre,{yPercent:-100,duration:.9,ease:'power4.inOut',delay:.4}).from(hc,{yPercent:120,rotate:12,opacity:0,stagger:.06,duration:.9,ease:'power4.out'},'-=.35').from('nav',{opacity:0,y:-20},'-=.3').from('#hero .sh',{scale:0,rotate:-200,stagger:.08,duration:.9,ease:'back.out(1.8)'},'-=1.1').from('#hero .fs',{y:-500,opacity:0,stagger:.14,duration:1.1,ease:'bounce.out'},'-=.8').from('#hero .bd,#hero .ringw',{scale:0,opacity:0,duration:.8,ease:'back.out(2)',stagger:.1},'-=.9').add(()=>{pre.remove();heroLoops()})}
+addEventListener('load',intro);
+</script></body></html>
